@@ -1,5 +1,7 @@
 HOST ?= localhost
+# Configuration, override port with usage: make PORT=4200
 PORT ?= 4500
+REPO_NAME ?= pages
 LOG_FILE = /tmp/jekyll$(PORT).log
 PYTHON := venv/bin/python3
 CONVERT_JOBS ?= 4
