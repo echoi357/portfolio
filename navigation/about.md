@@ -108,9 +108,11 @@ For me I like to go on runs, train for competitions, play card games iwth my lit
         flex-wrap: nowrap;
         overflow-x: auto;
         gap: 10px;
-        }
+    }
 
     .image-gallery img {
+        width: 220px;
+        flex: 0 0 auto;
         max-height: 150px;
         object-fit: cover;
         border-radius: 5px;
@@ -123,11 +125,11 @@ For me I like to go on runs, train for competitions, play card games iwth my lit
 </div>
 
 <div class="image-gallery">
-  <img src="{{site.basurl}}/images/about/medal.jpg" alt="Image 1">
-  <img src="{{site.basurl}}/images/about/friends.jpg" alt="Image 2">
-  <img src="{{site.basurl}}/images/about/colection.jpg" alt="Image 3">
-  <img src="{{site.basurl}}/images/about/Fam.jpg" alt="Image 4">
-  <img src="{{site.basurl}}/images/about/dog.jpg" alt="Image 5">
+  <img src="{{site.baseurl}}/images/about/medal.jpg" alt="Medal">
+  <img src="{{site.baseurl}}/images/about/friends.jpg" alt="Friends">
+  <img src="{{site.baseurl}}/images/about/colection.jpg" alt="Collection">
+  <img src="{{site.baseurl}}/images/about/Fam.jpg" alt="Family">
+  <img src="{{site.baseurl}}/images/about/dog.jpg" alt="Dog">
 </div>
 
 
