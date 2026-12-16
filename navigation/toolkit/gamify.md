@@ -110,6 +110,20 @@ menu: nav/home.html
       <p>Run and jump as Santa, collect presents, stomp snowmen, and reach the Christmas tree.</p>
     </div>
   </a>
+  <a href="{{site.baseurl}}/gamify/santa-clicker" class="toolkit-button" data-description="Click Santa to make presents, then hire elves and upgrade your sleigh." data-authors="Author: Ethan Choi">
+    <img src="{{site.baseurl}}/images/toolkit-nav-buttons/rpg.png" alt="Santa Clicker" />
+    <span class="button-name">Santa Clicker</span>
+    <div class="description">
+      <p>Click Santa to make presents, then hire elves and upgrade your sleigh.</p>
+    </div>
+  </a>
+  <a href="{{site.baseurl}}/gamify/santas-snow-circuit" class="toolkit-button" data-description="Race Santa’s sleigh around a snowy candy-cane track and finish three laps." data-authors="Author: Ethan Choi">
+    <img src="{{site.baseurl}}/images/toolkit-nav-buttons/rpg.png" alt="Santa’s Snow Circuit" />
+    <span class="button-name">Santa’s Snow Circuit</span>
+    <div class="description">
+      <p>Race Santa’s sleigh around a snowy candy-cane track and finish three laps.</p>
+    </div>
+  </a>
   <a href="{{site.baseurl}}/media" class="toolkit-button" data-description="Engage in simulations that teach real-world applications of coding and software engineering concepts." data-authors="Author: CodeSim Team">
     <img src="{{site.baseurl}}/images/toolkit-nav-buttons/media.png" alt="Media Game" />
     <span class="button-name">Media Bias Game</span>

@@ -1,0 +1,97 @@
+---
+layout: null
+title: Santa Clicker
+permalink: /gamify/santa-clicker
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Santa Clicker</title>
+<meta name="claude:search" content="A very simple Christmas clicker game. Click the big Santa to make presents, then spend them on elf helpers who make presents automatically and a bigger sleigh that makes more presents per click. Similar to Cookie Clicker, but tiny and festive.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#c8283c;--card:#fff;--ink:#2b1a1a;--green:#1f7a4a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#7d1626;--card:#241416;--ink:#f7eaea;--green:#2f9a63}}
+:root[data-theme="dark"]{--bg:#7d1626;--card:#241416;--ink:#f7eaea;--green:#2f9a63}
+body{margin:0;min-height:100vh;background:var(--bg);display:flex;align-items:center;justify-content:center;font:16px system-ui,sans-serif}
+main{background:var(--card);color:var(--ink);border-radius:16px;padding:24px;width:min(92vw,360px);text-align:center}
+h1{margin:0 0 8px;font-size:1.5rem}
+#count{font-size:2rem;font-weight:700}
+#rate{margin-bottom:12px;opacity:.75}
+#cookie{font-size:120px;line-height:1;background:none;border:0;cursor:pointer;transition:transform .08s}
+#cookie:active{transform:scale(.9)}
+.up{display:block;width:100%;margin-top:10px;padding:12px;font-size:1rem;border:0;border-radius:10px;background:var(--green);color:#fff;cursor:pointer}
+.up:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Santa Clicker</h1>
+  <div id="count">0 presents</div>
+  <div id="rate"></div>
+  <button id="cookie" aria-label="Click Santa to make a present">🎅</button>
+  <button class="up" id="elf"></button>
+  <button class="up" id="oven"></button>
+</main>
+<script>
+let cookies = 0;
+let perClick = 1;
+let perSecond = 0;
+let elfCost = 15;
+let ovenCost = 50;
+
+const count = document.getElementById("count");
+const rate = document.getElementById("rate");
+const elf = document.getElementById("elf");
+const oven = document.getElementById("oven");
+let paused = false;
+
+addEventListener("message", (event) => {
+  if (event.origin !== location.origin || event.data?.type !== "santa-clicker-pause") return;
+  paused = event.data.paused === true;
+});
+
+function show() {
+  count.textContent = Math.floor(cookies) + " presents";
+  rate.textContent = perClick + " per click, " + perSecond + " per second";
+  elf.textContent = "🧝 Hire an elf: +1 per second (" + elfCost + ")";
+  oven.textContent = "🛷 Bigger sleigh: +1 per click (" + ovenCost + ")";
+  elf.disabled = cookies < elfCost;
+  oven.disabled = cookies < ovenCost;
+}
+
+document.getElementById("cookie").onclick = () => {
+  if (paused) return;
+  cookies += perClick;
+  show();
+};
+
+elf.onclick = () => {
+  if (paused) return;
+  cookies -= elfCost;
+  perSecond += 1;
+  elfCost = Math.ceil(elfCost * 1.5);
+  show();
+};
+
+oven.onclick = () => {
+  if (paused) return;
+  cookies -= ovenCost;
+  perClick += 1;
+  ovenCost = Math.ceil(ovenCost * 1.8);
+  show();
+};
+
+setInterval(() => {
+  if (paused) return;
+  cookies += perSecond / 10;
+  show();
+}, 100);
+
+show();
+</script>
+</body>
+</html>
