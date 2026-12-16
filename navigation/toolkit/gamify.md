@@ -103,6 +103,13 @@ menu: nav/home.html
 
 <!-- Second Row of Buttons -->
 <div class="toolkit-buttons">
+  <a href="{{site.baseurl}}/gamify/santas-snowy-dash" class="toolkit-button" data-description="Run and jump as Santa, collect presents, stomp snowmen, and reach the Christmas tree." data-authors="Author: Ethan Choi">
+    <img src="{{site.baseurl}}/images/toolkit-nav-buttons/rpg.png" alt="Santa’s Snowy Dash" />
+    <span class="button-name">Santa’s Snowy Dash</span>
+    <div class="description">
+      <p>Run and jump as Santa, collect presents, stomp snowmen, and reach the Christmas tree.</p>
+    </div>
+  </a>
   <a href="{{site.baseurl}}/gamify/casinohomepage" class="toolkit-button" data-description="Classic arcade games reimagined for learning coding concepts. Test your reflexes and learn programming tricks at the same time." data-authors="Author: ArcadeDev">
     <img src="{{site.baseurl}}/images/toolkit-nav-buttons/casinohomepage.png" alt="Casino Game" />
     <span class="button-name">Casino Game</span>
