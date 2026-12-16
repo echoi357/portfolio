@@ -57,8 +57,13 @@ const snowPos=[[680,1000],[1180,1400],[1580,1980],[2600,3000]];
 const GOAL=3180;
 
 /* state */
-let mode='start',cam=0,cp=30,tries=0,gifts,men,parts,p,got=0;
+let mode='start',cam=0,cp=30,tries=0,gifts,men,parts,p,got=0,paused=false;
 const K={l:0,r:0,held:0,jump:0};
+addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.data?.type!=='santa-snowy-dash-pause')return;
+  paused=e.data.paused===true;
+  if(paused){K.l=0;K.r=0;K.held=0;K.jump=0}
+});
 const stars=Array.from({length:70},(_,i)=>({x:(i*97)%W,y:(i*53)%230,r:.6+(i%3)*.4,o:i}));
 const flakes=Array.from({length:calm?20:80},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2,v:.5+Math.random()*1.2,o:Math.random()*6}));
 
@@ -76,16 +81,17 @@ function die(){tries++;burst(p.x+12,p.y+16,'#fff',12);p.x=cp;p.y=290;p.vx=p.vy=0
 const map={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'u',w:'u',W:'u',' ':'u'};
 addEventListener('keydown',e=>{
   const k=map[e.key];if(k)e.preventDefault();
+  if(paused)return;
   if(mode==='start'){start();return}
   if(mode==='win'){if(e.key==='Enter')start();return}
   if(k==='l')K.l=1;if(k==='r')K.r=1;
   if(k==='u'){if(!K.held)K.jump=8;K.held=1}
 });
 addEventListener('keyup',e=>{const k=map[e.key];if(k==='l')K.l=0;if(k==='r')K.r=0;if(k==='u')K.held=0});
-cv.addEventListener('pointerdown',()=>{if(mode!=='play')start()});
+cv.addEventListener('pointerdown',()=>{if(!paused&&mode!=='play')start()});
 function bind(id,k){
   const b=document.getElementById(id);
-  const down=e=>{e.preventDefault();if(mode!=='play'){start();return}if(k==='u'){if(!K.held)K.jump=8;K.held=1}else K[k]=1};
+  const down=e=>{e.preventDefault();if(paused)return;if(mode!=='play'){start();return}if(k==='u'){if(!K.held)K.jump=8;K.held=1}else K[k]=1};
   const up=e=>{e.preventDefault();if(k==='u')K.held=0;else K[k]=0};
   b.addEventListener('pointerdown',down);
   ['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,up));
@@ -94,6 +100,7 @@ bind('bl','l');bind('br','r');bind('bj','u');
 
 /* update */
 function step(){
+  if(paused)return;
   flakes.forEach(f=>{f.y+=f.v;f.x+=Math.sin(f.o+=.02)*.4;if(f.y>H){f.y=-4;f.x=Math.random()*W}});
   if(mode!=='play')return;
   p.vx=(K.r-K.l)*3.6;if(p.vx)p.face=p.vx>0?1:-1;

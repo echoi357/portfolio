@@ -110,13 +110,6 @@ menu: nav/home.html
       <p>Run and jump as Santa, collect presents, stomp snowmen, and reach the Christmas tree.</p>
     </div>
   </a>
-  <a href="{{site.baseurl}}/gamify/casinohomepage" class="toolkit-button" data-description="Classic arcade games reimagined for learning coding concepts. Test your reflexes and learn programming tricks at the same time." data-authors="Author: ArcadeDev">
-    <img src="{{site.baseurl}}/images/toolkit-nav-buttons/casinohomepage.png" alt="Casino Game" />
-    <span class="button-name">Casino Game</span>
-    <div class="description">
-      <p>Classic casino games to test your luck and have fun.</p>
-    </div>
-  </a>
   <a href="{{site.baseurl}}/media" class="toolkit-button" data-description="Engage in simulations that teach real-world applications of coding and software engineering concepts." data-authors="Author: CodeSim Team">
     <img src="{{site.baseurl}}/images/toolkit-nav-buttons/media.png" alt="Media Game" />
     <span class="button-name">Media Bias Game</span>
