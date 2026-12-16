@@ -124,6 +124,13 @@ menu: nav/home.html
       <p>Race Santa’s sleigh around a snowy candy-cane track and finish three laps.</p>
     </div>
   </a>
+  <a href="{{site.baseurl}}/gamify/north-pole-christmas-rpg" class="toolkit-button" data-description="Explore the North Pole, help the elves, recover the Golden Present, and save Christmas in this retro RPG." data-authors="Author: Ethan Choi">
+    <img src="{{site.baseurl}}/images/toolkit-nav-buttons/rpg.png" alt="North Pole Christmas RPG" />
+    <span class="button-name">North Pole Christmas RPG</span>
+    <div class="description">
+      <p>Explore the North Pole, help the elves, recover the Golden Present, and save Christmas.</p>
+    </div>
+  </a>
   <a href="{{site.baseurl}}/media" class="toolkit-button" data-description="Engage in simulations that teach real-world applications of coding and software engineering concepts." data-authors="Author: CodeSim Team">
     <img src="{{site.baseurl}}/images/toolkit-nav-buttons/media.png" alt="Media Game" />
     <span class="button-name">Media Bias Game</span>
