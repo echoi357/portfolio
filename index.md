@@ -12,7 +12,7 @@ Hi! My name is [Your Full Name]
 
 <!-- markdownlint-disable MD033 MD046 -->
 
-Hi! My name is [Your Full Name]
+Hi! My name is Ethan Choi
 
 ## Learning Buttons
 
