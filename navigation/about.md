@@ -27,7 +27,9 @@ outputElement.innerHTML = '';
 
 // Data array
 const living_in_the_world = [
-  {flag: "https://upload.wikimedia.org/wikipedia/commons/0/01/Flag_of_California.svg", greeting: "Hey", description: "California - since birth"}
+  {flag: "https://upload.wikimedia.org/wikipedia/commons/0/01/Flag_of_California.svg", greeting: "Hey", description: "California - since birth"},
+  
+  {flag: "https://upload.wikimedia.org/wikipedia/commons/0/09/Flag_of_South_Korea.svg", greeting: "anyohaseyo", description: "South Korea - this is where my family was born before they moved to the US"}
 ];
 
 // Create grid container
