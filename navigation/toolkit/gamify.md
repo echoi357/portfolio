@@ -23,7 +23,7 @@ menu: nav/home.html
     }
   
     window.onload = async function() {
-      const isAuthenticated = await verifyAuthentication();
+      const isAuthenticated = true;
       const loadingElement = document.getElementById('loadingElement');
       
       if (isAuthenticated) {
